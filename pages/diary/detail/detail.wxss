@@ -1,0 +1,110 @@
+/** 💕 日常随笔 - 详情页样式 */
+
+.detail-container {
+  padding: 30rpx;
+}
+
+.detail-header {
+  margin-bottom: 24rpx;
+}
+
+.detail-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 16rpx;
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: var(--font-xs);
+  color: var(--text-light);
+}
+
+.detail-divider {
+  color: var(--text-light);
+}
+
+.detail-mood-tag {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  background: var(--primary-bg);
+  border-radius: 50rpx;
+  font-size: var(--font-sm);
+  color: var(--primary-dark);
+  margin-bottom: 30rpx;
+}
+
+.detail-content {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 30rpx;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 30rpx;
+}
+
+.detail-text {
+  display: block;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+/* 图片 */
+.detail-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+.detail-image {
+  width: calc(33.33% - 8rpx);
+  height: 220rpx;
+  border-radius: var(--radius-xs);
+  background: var(--primary-bg);
+}
+
+.detail-image:active {
+  opacity: 0.8;
+}
+
+/* 底部 */
+.detail-footer {
+  margin-top: 30rpx;
+  padding-bottom: 60rpx;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+  margin-top: 30rpx;
+}
+
+.action-btn {
+  padding: 20rpx 48rpx;
+  background: var(--primary-bg);
+  border-radius: 50rpx;
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  border: 2rpx solid var(--primary-light);
+}
+
+.action-btn:active {
+  background: var(--primary-light);
+}
+
+.action-delete {
+  color: #e74c3c;
+  border-color: #f5b7b1;
+}
+
+.action-delete:active {
+  background: #fde8e8;
+}

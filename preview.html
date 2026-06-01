@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💕 恋爱日常记录</title>
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --primary: #FF8A9E;
+  --primary-light: #FFB6C1;
+  --primary-dark: #FF6B81;
+  --primary-bg: #FFF5F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #5D4037;
+  --text-secondary: #9E7D7D;
+  --text-light: #C9A9A9;
+  --shadow: 0 4px 20px rgba(255,138,158,0.15);
+  --shadow-sm: 0 2px 8px rgba(255,138,158,0.1);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--primary-bg); color: var(--text-primary); font-size: 14px; line-height: 1.6; overflow-x: hidden; }
+input, textarea, select { font-family: inherit; font-size: inherit; outline: none; }
+button { border: none; cursor: pointer; font-family: inherit; }
+
+/* ========== Tab Bar ========== */
+.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #fff; border-top: 1px solid #f0f0f0; z-index: 1000; padding-bottom: var(--safe-bottom); }
+.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; font-size: 11px; color: var(--text-light); cursor: pointer; transition: all 0.2s; }
+.tab-item.active { color: var(--primary-dark); }
+.tab-icon { font-size: 22px; margin-bottom: 2px; }
+.tab-label { font-size: 10px; }
+
+/* ========== Page Container ========== */
+.page { display: none; padding-bottom: 70px; min-height: 100vh; }
+.page.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes heartBeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+/* ========== Header ========== */
+.page-header { background: linear-gradient(135deg, var(--primary-light), var(--primary), var(--primary-dark)); padding: 20px 16px 30px; color: #fff; text-align: center; }
+.page-header h1 { font-size: 20px; font-weight: 700; }
+.page-header p { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+
+/* ========== Cards ========== */
+.card { background: var(--card-bg); border-radius: var(--radius); margin: 12px 14px; padding: 16px; box-shadow: var(--shadow-sm); }
+.card-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
+.section-title { padding: 16px 14px 8px; font-size: 15px; font-weight: 600; color: var(--text-primary); display: flex; justify-content: space-between; align-items: center; }
+.section-more { font-size: 12px; color: var(--text-light); cursor: pointer; }
+
+/* ========== Buttons ========== */
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 12px 32px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; border-radius: 50px; font-size: 14px; font-weight: 500; border: none; box-shadow: 0 4px 16px rgba(255,107,129,0.3); cursor: pointer; }
+.btn-primary:active { transform: scale(0.96); opacity: 0.9; }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 10px 24px; background: var(--primary-bg); color: var(--primary-dark); border-radius: 50px; font-size: 13px; border: 1px solid var(--primary-light); cursor: pointer; }
+.btn-secondary:active { opacity: 0.7; }
+
+/* ========== Stats Grid ========== */
+.stats-grid { display: flex; gap: 10px; padding: 0 14px; margin-bottom: 8px; }
+.stat-item { flex: 1; background: var(--card-bg); border-radius: var(--radius-sm); padding: 14px 6px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; }
+.stat-item:active { transform: scale(0.95); }
+.stat-number { display: block; font-size: 28px; font-weight: 700; color: var(--primary-dark); }
+.stat-label { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+/* ========== Quick Entries ========== */
+.quick-entries { display: flex; gap: 10px; padding: 0 14px; }
+.quick-item { flex: 1; background: var(--card-bg); border-radius: var(--radius); padding: 16px 6px; text-align: center; box-shadow: var(--shadow-sm); cursor: pointer; }
+.quick-item:active { transform: scale(0.94); background: var(--primary-bg); }
+.quick-icon { font-size: 28px; margin-bottom: 6px; }
+.quick-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+
+/* ========== Couple Header ========== */
+.couple-header { text-align: center; padding: 16px 0 12px; }
+.couple-avatars { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.avatar-name { display: block; font-size: 12px; color: rgba(255,255,255,0.9); margin-top: 4px; }
+.heart-icon { font-size: 26px; margin-bottom: 12px; animation: heartBeat 1.5s ease infinite; }
+.days-badge { display: inline-flex; align-items: baseline; gap: 4px; background: rgba(255,255,255,0.25); padding: 6px 20px; border-radius: 50px; }
+.days-number { font-size: 36px; font-weight: 700; color: #fff; line-height: 1; }
+.days-label { font-size: 14px; color: rgba(255,255,255,0.9); }
+
+/* ========== Quote ========== */
+.quote-card { margin: 0 14px 10px; padding: 14px 16px; background: linear-gradient(135deg, #FFF0F3, #FFE4E9); border-radius: var(--radius); text-align: center; border: 1px solid rgba(255,182,193,0.3); }
+.quote-text { font-size: 13px; color: var(--primary-dark); line-height: 1.7; }
+
+/* ========== Anniversary Card (Home) ========== */
+.anniv-card { display: flex; align-items: center; margin: 0 14px; padding: 14px 16px; background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow-sm); gap: 12px; }
+.anniv-icon { font-size: 28px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--primary-bg); border-radius: 50%; }
+.anniv-info { flex: 1; }
+.anniv-name { display: block; font-size: 14px; font-weight: 600; }
+.anniv-date { display: block; font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.anniv-countdown { text-align: center; min-width: 60px; }
+.anniv-days { display: block; font-size: 30px; font-weight: 700; color: var(--primary-dark); line-height: 1.1; }
+.anniv-days-label { font-size: 11px; color: var(--text-secondary); }
+
+/* ========== Diary List ========== */
+.diary-item { background: var(--card-bg); border-radius: var(--radius); padding: 14px 16px; margin: 0 14px 10px; box-shadow: var(--shadow-sm); cursor: pointer; }
+.diary-item:active { transform: scale(0.98); }
+.diary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.diary-title { font-size: 14px; font-weight: 600; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.diary-date { font-size: 11px; color: var(--text-light); }
+.diary-preview { font-size: 13px; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.diary-footer { display: flex; align-items: center; margin-top: 8px; gap: 8px; }
+.diary-footer .author { font-size: 11px; color: var(--text-light); margin-left: auto; }
+.diary-delete { font-size: 16px; cursor: pointer; padding: 4px; }
+
+/* ========== Mood Card ========== */
+.mood-card { display:flex; align-items:center; margin:0 14px; padding:14px 16px; background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow-sm); gap:12px; cursor:pointer; }
+.mood-emoji { font-size:36px; }
+.mood-info { flex:1; }
+.mood-author { font-size:12px; color:var(--primary-dark); font-weight:500; }
+.mood-note { font-size:12px; color:var(--text-secondary); }
+
+/* ========== Photo Grid ========== */
+.photo-grid { display:flex; flex-wrap:wrap; gap:8px; padding:0 14px; }
+.photo-item { width:calc(33.33% - 6px); height:120px; border-radius:var(--radius-xs); overflow:hidden; position:relative; background:var(--primary-bg); cursor:pointer; }
+.photo-item:active { transform:scale(0.96); }
+.photo-item img { width:100%; height:100%; object-fit:cover; }
+.photo-overlay { position:absolute; bottom:0; left:0; right:0; padding:6px 8px; background:linear-gradient(transparent,rgba(0,0,0,0.5)); color:#fff; font-size:10px; }
+.photo-delete { position:absolute; top:4px; right:4px; width:22px; height:22px; background:rgba(0,0,0,0.5); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; cursor:pointer; }
+
+/* ========== Anniversary Page ========== */
+.start-card { display:flex; align-items:center; margin:12px 14px; padding:20px 16px; background:linear-gradient(135deg,#FFF0F3,#FFE4E9); border-radius:var(--radius); box-shadow:var(--shadow); gap:16px; }
+.start-icon { font-size:36px; width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.6); border-radius:50%; }
+.start-info { flex:1; }
+.start-label { display:block; font-size:16px; font-weight:600; color:var(--primary-dark); }
+.start-date { font-size:12px; color:var(--text-secondary); }
+.start-days { text-align:center; }
+.start-days-num { display:block; font-size:34px; font-weight:700; color:var(--primary-dark); }
+.start-days-label { font-size:11px; color:var(--text-secondary); }
+
+.anniv-list-item { display:flex; align-items:center; background:var(--card-bg); border-radius:var(--radius-sm); padding:12px 14px; margin:0 14px 8px; box-shadow:var(--shadow-sm); gap:12px; cursor:pointer; }
+.anniv-list-item:active { transform:scale(0.98); }
+.anniv-list-icon { font-size:24px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--primary-bg); border-radius:50%; }
+.anniv-list-info { flex:1; }
+.anniv-list-name { font-size:14px; font-weight:600; }
+.anniv-list-date { font-size:11px; color:var(--text-light); }
+.anniv-list-countdown { text-align:center; min-width:60px; }
+.anniv-list-days { font-size:28px; font-weight:700; color:var(--primary-dark); display:block; }
+.anniv-list-unit { font-size:11px; color:var(--text-secondary); }
+
+/* ========== Mood Page ========== */
+.mood-selector { display:flex; flex-wrap:wrap; gap:10px; padding:0 14px; }
+.mood-option { display:flex; flex-direction:column; align-items:center; width:calc(25% - 8px); padding:12px 4px; background:var(--card-bg); border-radius:var(--radius-sm); box-shadow:var(--shadow-sm); cursor:pointer; }
+.mood-option:active { transform:scale(0.95); background:var(--primary-bg); }
+.mood-option-emoji { font-size:32px; margin-bottom:4px; }
+.mood-option-label { font-size:11px; color:var(--text-secondary); }
+
+.mood-history-item { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--card-bg); border-radius:var(--radius-sm); margin:0 14px 6px; box-shadow:var(--shadow-sm); }
+.history-emoji { font-size:28px; width:40px; text-align:center; }
+.history-info { flex:1; }
+.history-date { font-size:12px; }
+.history-note { font-size:11px; color:var(--text-light); }
+
+/* ========== Board ========== */
+.msg-item { background:var(--card-bg); border-radius:var(--radius); padding:14px 16px; margin:0 14px 10px; box-shadow:var(--shadow-sm); }
+.msg-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.msg-avatar { font-size:22px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:var(--primary-bg); border-radius:50%; }
+.msg-author { font-size:13px; font-weight:600; color:var(--primary-dark); flex:1; }
+.msg-time { font-size:10px; color:var(--text-light); }
+.msg-content { font-size:14px; padding-left:46px; }
+.reply-list { margin:8px 0 0 46px; padding:10px; background:var(--primary-bg); border-radius:var(--radius-xs); }
+.reply-item { font-size:12px; padding:3px 0; }
+.reply-author { color:var(--primary-dark); font-weight:500; }
+.reply-btn { font-size:11px; color:var(--text-light); cursor:pointer; padding:4px 12px; display:inline-block; margin-left:46px; margin-top:4px; }
+
+/* ========== Bottom Input ========== */
+.input-bar { position:fixed; bottom:50px; left:0; right:0; background:#fff; padding:10px 14px; border-top:1px solid var(--primary-bg); display:flex; gap:8px; align-items:center; z-index:100; }
+.input-bar input { flex:1; padding:10px 16px; background:var(--primary-bg); border-radius:50px; border:none; font-size:13px; }
+.send-btn { padding:10px 20px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border-radius:50px; font-size:13px; border:none; cursor:pointer; }
+.send-btn:active { opacity:0.8; }
+
+/* ========== Profile ========== */
+.profile-card { text-align:center; padding:20px 14px; }
+.profile-avatars { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:12px; }
+.profile-avatar-item { display:flex; flex-direction:column; align-items:center; }
+.profile-avatar { width:56px; height:56px; border-radius:50%; background:var(--primary-bg); display:flex; align-items:center; justify-content:center; font-size:28px; border:2px solid var(--primary-light); margin-bottom:4px; }
+.profile-name { font-size:14px; font-weight:600; }
+.profile-heart-icon { font-size:24px; margin-bottom:10px; animation:heartBeat 1.5s ease infinite; }
+.sync-actions { display:flex; gap:10px; margin:12px 0; }
+.sync-btn { flex:1; padding:16px 10px; background:var(--primary-bg); border-radius:var(--radius-sm); text-align:center; border:1px solid rgba(255,182,193,0.3); cursor:pointer; }
+.sync-btn:active { background:var(--primary-light); transform:scale(0.96); }
+.sync-btn-icon { font-size:28px; display:block; margin-bottom:4px; }
+.sync-btn-label { font-size:12px; font-weight:600; }
+.sync-btn-desc { font-size:10px; color:var(--text-light); }
+
+/* ========== Modal ========== */
+.modal-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:2000; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; }
+.modal-content { background:#fff; border-radius:20px; padding:28px 24px 20px; width:320px; max-width:90vw; max-height:80vh; overflow-y:auto; animation:slideUp 0.25s ease; }
+@keyframes slideUp { from { transform:translateY(40px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.modal-title { font-size:17px; font-weight:600; text-align:center; margin-bottom:16px; }
+.modal-actions { display:flex; gap:12px; margin-top:20px; }
+.modal-btn { flex:1; padding:12px; border-radius:50px; font-size:14px; font-weight:500; text-align:center; cursor:pointer; }
+.modal-btn:active { opacity:0.8; }
+.modal-btn-cancel { background:var(--primary-bg); color:var(--text-secondary); }
+.modal-btn-confirm { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; }
+
+/* ========== Form ========== */
+.form-group { margin-bottom:14px; }
+.form-label { display:block; font-size:12px; color:var(--text-secondary); margin-bottom:4px; }
+.form-input { width:100%; padding:10px 14px; background:var(--primary-bg); border-radius:var(--radius-xs); border:1px solid transparent; font-size:14px; color:var(--text-primary); box-sizing:border-box; }
+.form-input:focus { border-color:var(--primary-light); }
+.form-textarea { width:100%; padding:10px 14px; background:var(--primary-bg); border-radius:var(--radius-xs); border:1px solid transparent; font-size:14px; color:var(--text-primary); min-height:100px; resize:vertical; box-sizing:border-box; }
+.form-textarea:focus { border-color:var(--primary-light); }
+
+/* ========== Empty State ========== */
+.empty-state { text-align:center; padding:50px 20px; color:var(--text-light); }
+.empty-emoji { font-size:48px; margin-bottom:10px; }
+
+/* ========== Tag ========== */
+.tag { display:inline-block; padding:2px 12px; background:var(--primary-bg); color:var(--primary-dark); border-radius:30px; font-size:11px; }
+
+/* ========== FAB ========== */
+.fab { position:fixed; right:16px; bottom:80px; width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 4px 16px rgba(255,107,129,0.4); z-index:100; cursor:pointer; }
+.fab:active { transform:scale(0.92); }
+
+/* ========== Detail View ========== */
+.detail-title { font-size:20px; font-weight:700; margin-bottom:8px; }
+.detail-meta { font-size:12px; color:var(--text-light); display:flex; gap:8px; margin-bottom:16px; }
+.detail-content { font-size:14px; color:var(--text-primary); line-height:1.9; white-space:pre-wrap; }
+.detail-actions { display:flex; gap:12px; justify-content:center; margin-top:20px; }
+.action-btn { padding:10px 28px; background:var(--primary-bg); border-radius:50px; font-size:13px; color:var(--text-secondary); border:1px solid var(--primary-light); cursor:pointer; }
+.action-btn:active { background:var(--primary-light); }
+.action-delete { color:#e74c3c; border-color:#f5b7b1; }
+
+/* ========== Heart Divider ========== */
+.heart-divider { display:flex; align-items:center; justify-content:center; margin:16px 0; color:var(--primary-light); font-size:14px; }
+.heart-divider::before, .heart-divider::after { content:''; flex:1; height:1px; background:linear-gradient(to right, transparent, var(--primary-light), transparent); margin:0 12px; }
+
+/* ========== Author Switch ========== */
+.author-switch { display:inline-flex; align-items:center; gap:4px; padding:6px 14px; background:var(--primary-bg); border-radius:50px; font-size:12px; color:var(--primary-dark); font-weight:500; cursor:pointer; }
+.author-switch:active { background:var(--primary-light); }
+
+/* ========== Import Modal ========== */
+.import-methods { display:flex; gap:10px; margin:12px 0; }
+.import-method { flex:1; padding:14px 10px; background:var(--primary-bg); border-radius:var(--radius-xs); text-align:center; cursor:pointer; font-size:12px; }
+.import-method:active { background:var(--primary-light); }
+.import-method-icon { font-size:24px; display:block; margin-bottom:4px; }
+
+/* ========== Danger Zone ========== */
+.danger-btn { padding:12px; text-align:center; background:#fff; border-radius:var(--radius-sm); color:#e74c3c; font-size:13px; border:1px solid #f5b7b1; margin:12px 14px; cursor:pointer; }
+.danger-btn:active { background:#fde8e8; }
+
+/* ========== Detail Page Overlay ========== */
+.detail-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#fff; z-index:1500; overflow-y:auto; padding:16px; }
+.detail-overlay.show { display:block; animation:fadeIn 0.25s ease; }
+.detail-back { display:inline-block; font-size:24px; cursor:pointer; margin-bottom:12px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== TAB BAR ==================== -->
+<nav class="tab-bar" id="tabBar">
+  <div class="tab-item active" data-page="home"><span class="tab-icon">🏠</span><span class="tab-label">首页</span></div>
+  <div class="tab-item" data-page="diary"><span class="tab-icon">📝</span><span class="tab-label">记录</span></div>
+  <div class="tab-item" data-page="album"><span class="tab-icon">📸</span><span class="tab-label">相册</span></div>
+  <div class="tab-item" data-page="anniversary"><span class="tab-icon">🎉</span><span class="tab-label">纪念日</span></div>
+  <div class="tab-item" data-page="profile"><span class="tab-icon">⚙️</span><span class="tab-label">设置</span></div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+  <div class="page-header">
+    <div class="couple-header">
+      <div class="couple-avatars">
+        <div><div class="avatar" id="homeAvatar1">😊</div><span class="avatar-name" id="homeName1">TA</span></div>
+        <div class="heart-icon">💕</div>
+        <div><div class="avatar" id="homeAvatar2">😊</div><span class="avatar-name" id="homeName2">你</span></div>
+      </div>
+      <div class="days-badge"><span class="days-number" id="homeDays">1</span><span class="days-label">天在一起</span></div>
+    </div>
+  </div>
+  <div class="quote-card"><div class="quote-text" id="homeQuote">✨ 遇见你，是我一生最美好的意外</div></div>
+
+  <div class="stats-grid" id="homeStats"></div>
+
+  <div class="section-title"><span>✨ 快捷入口</span></div>
+  <div class="quick-entries">
+    <div class="quick-item" onclick="switchTab('diary')"><div class="quick-icon">📝</div><div class="quick-label">写日记</div></div>
+    <div class="quick-item" onclick="switchTab('album')"><div class="quick-icon">📸</div><div class="quick-label">传照片</div></div>
+    <div class="quick-item" onclick="showPage('mood')"><div class="quick-icon">😊</div><div class="quick-label">心情</div></div>
+    <div class="quick-item" onclick="showPage('mood')"><div class="quick-icon">💬</div><div class="quick-label">留言</div></div>
+  </div>
+
+  <div class="section-title"><span>🎯 纪念日</span></div>
+  <div class="anniv-card" id="homeAnniv" onclick="switchTab('anniversary')"></div>
+
+  <div class="section-title" id="homeMoodSection" style="display:none"><span>😊 今日心情</span></div>
+  <div class="mood-card" id="homeMoodCard" style="display:none" onclick="switchTab('profile')"></div>
+
+  <div class="section-title" id="homeDiarySection" style="display:none"><span>📝 最近随笔</span><span class="section-more" onclick="switchTab('diary')">更多 ›</span></div>
+  <div class="card" id="homeDiaryCard" style="display:none;cursor:pointer" onclick="showDiaryDetail()"></div>
+</div>
+
+<!-- ==================== DIARY PAGE ==================== -->
+<div class="page" id="page-diary">
+  <div class="page-header"><h1>📝 日常随笔</h1><p>记录我们的点点滴滴</p></div>
+  <div style="padding-bottom:20px" id="diaryList"></div>
+  <div class="fab" onclick="openDiaryModal()">✏️</div>
+</div>
+
+<!-- ==================== ALBUM PAGE ==================== -->
+<div class="page" id="page-album">
+  <div class="page-header"><h1>📸 甜蜜相册</h1><p>定格每个甜蜜瞬间</p></div>
+  <div class="photo-grid" id="photoGrid" style="margin-top:12px"></div>
+  <div class="fab" onclick="uploadPhoto()">📷</div>
+</div>
+
+<!-- ==================== ANNIVERSARY PAGE ==================== -->
+<div class="page" id="page-anniversary">
+  <div class="page-header"><h1>🎉 纪念日</h1><p>记住每个值得庆祝的日子</p></div>
+  <div class="start-card" id="startCard"></div>
+  <div style="padding-bottom:20px" id="annivList"></div>
+  <div class="fab" onclick="openAnnivModal()">➕</div>
+</div>
+
+<!-- ==================== PROFILE/SETTINGS PAGE ==================== -->
+<div class="page" id="page-profile">
+  <div class="page-header"><h1>⚙️ 设置</h1><p>管理你们的恋爱小窝</p></div>
+  <div class="profile-card" id="profileInfo"></div>
+
+  <div class="card">
+    <div class="card-title">📤 数据同步</div>
+    <div style="font-size:12px;color:var(--text-light);margin-bottom:12px">两人各用手机时，通过导出/导入同步数据</div>
+    <div class="sync-actions">
+      <div class="sync-btn" onclick="exportData()"><span class="sync-btn-icon">📤</span><span class="sync-btn-label">导出数据</span><span class="sync-btn-desc">分享给TA</span></div>
+      <div class="sync-btn" onclick="openImportModal()"><span class="sync-btn-icon">📥</span><span class="sync-btn-label">导入数据</span><span class="sync-btn-desc">从TA的分享导入</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💕 关于</div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--primary-bg)"><span style="color:var(--text-secondary)">版本</span><span>v1.0.0</span></div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--text-secondary)">说明</span><span>为两个人打造的恋爱小窝 💑</span></div>
+  </div>
+
+  <div class="danger-btn" onclick="clearAllData()">⚠️ 清除所有数据</div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ==================== DIARY MODAL ==================== -->
+<div class="modal-overlay" id="diaryModal">
+  <div class="modal-content">
+    <div class="modal-title">✏️ 写随笔</div>
+    <div class="form-group"><input class="form-input" id="diaryTitle" placeholder="标题（选填）" maxlength="100"></div>
+    <div class="form-group"><textarea class="form-textarea" id="diaryContent" placeholder="今天发生了什么？写下来吧～" style="min-height:120px"></textarea></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <div class="author-switch" id="diaryAuthorBtn" onclick="toggleDiaryAuthor()">✍️ <span id="diaryAuthorText">我</span></div>
+      <div class="author-switch" onclick="openMoodPicker()"><span id="diaryMoodDisplay">💕</span> 心情</div>
+    </div>
+    <div class="modal-actions">
+      <div class="modal-btn modal-btn-cancel" onclick="closeModal('diaryModal')">取消</div>
+      <div class="modal-btn modal-btn-confirm" onclick="saveDiary()">💾 保存</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DIARY DETAIL OVERLAY ==================== -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-back" onclick="closeDetail()">‹ 返回</div>
+  <div id="detailContent"></div>
+  <div class="detail-actions" id="detailActions"></div>
+</div>
+
+<!-- ==================== ANNIVERSARY MODAL ==================== -->
+<div class="modal-overlay" id="annivModal">
+  <div class="modal-content">
+    <div class="modal-title">🎉 添加纪念日</div>
+    <div class="form-group"><input class="form-input" id="annivName" placeholder="纪念日名称" maxlength="50"></div>
+    <div class="form-group"><input class="form-input" id="annivDate" type="date"></div>
+    <div class="modal-actions">
+      <div class="modal-btn modal-btn-cancel" onclick="closeModal('annivModal')">取消</div>
+      <div class="modal-btn modal-btn-confirm" onclick="saveAnniv()">保存</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOOD PICKER MODAL ==================== -->
+<div class="modal-overlay" id="moodPickerModal">
+  <div class="modal-content" style="text-align:center">
+    <div class="modal-title">今天的心情是？</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center" id="moodPickerGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== IMPORT MODAL ==================== -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal-content">
+    <div class="modal-title">📥 导入数据</div>
+    <div style="font-size:13px;color:var(--text-secondary);text-align:center;margin-bottom:12px">选择一种方式导入数据</div>
+    <div class="import-methods">
+      <div class="import-method" onclick="importFromClipboard()"><span class="import-method-icon">📋</span>从剪贴板导入</div>
+    </div>
+    <div class="heart-divider">♥</div>
+    <textarea class="form-textarea" id="importText" placeholder="粘贴数据..." style="min-height:100px"></textarea>
+    <div class="modal-actions">
+      <div class="modal-btn modal-btn-cancel" onclick="closeModal('importModal')">取消</div>
+      <div class="modal-btn modal-btn-confirm" onclick="submitImport()">导入</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.75);color:#fff;padding:12px 24px;border-radius:12px;font-size:13px;z-index:9999;pointer-events:none;text-align:center"></div>
+
+<script>
+// ========== CONSTANTS ==========
+const STORAGE_KEY = 'love_diary_web_data';
+const MOOD_LIST = [
+  {emoji:'😊',label:'开心'},{emoji:'🥰',label:'甜蜜'},{emoji:'😢',label:'难过'},
+  {emoji:'😡',label:'生气'},{emoji:'😴',label:'困倦'},{emoji:'🥳',label:'兴奋'},
+  {emoji:'😌',label:'平静'},{emoji:'🤩',label:'惊喜'},{emoji:'🥺',label:'委屈'},
+  {emoji:'❤️',label:'深爱'},{emoji:'💔',label:'心碎'},{emoji:'😤',label:'烦躁'}
+];
+const QUOTES = [
+  '遇见你，是我一生最美好的意外✨','与你在一起的每一天，都是情人节🌹',
+  '世界那么大，我只想要你💕','你的笑容，是我最大的幸福😊',
+  '余生漫漫，皆是你❤️','最好的爱情，是一起变成更好的自己🌱',
+  '你是我藏在循环里的唯一变量💻','我的心里只有你，从一而终💝',
+  '与你共度的时光，都是好时光🌟','你是我平淡生活里的星辰大海🌊',
+  '因为你，我变成了更好的自己🌈','三餐四季，温柔有趣，皆是你🏠',
+  '想和你一起，看遍世间所有美好🌍','遇见你之后，每个日子都值得期待🎀'
+];
+
+// ========== DATA MANAGEMENT ==========
+function getData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try { return JSON.parse(raw); } catch(e) {}
+  }
+  return initDefaultData();
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function initDefaultData() {
+  const today = new Date().toISOString().slice(0,10);
+  const data = {
+    couple: { name1:'TA', name2:'你', avatar1:'', avatar2:'', startDate: today, nicknames:{ me:'我', ta:'TA' } },
+    diaries: [],
+    photos: [],
+    anniversaries: [{ id:'default_start', name:'💑 在一起的日子', date: today, isStart:true }],
+    moods: [],
+    messages: []
+  };
+  saveData(data);
+  return data;
+}
+
+function getTodayStr() { return new Date().toISOString().slice(0,10); }
+function genId(pfx) { return pfx+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8); }
+function daysBetween(d1,d2) { return Math.floor((new Date(d2)-new Date(d1))/(86400000)); }
+function daysTogether(d) { return daysBetween(d, getTodayStr()) + 1; }
+
+// ========== TOAST ==========
+function toast(msg, icon) {
+  const el = document.getElementById('toast');
+  el.textContent = (icon==='success'?'✅ ':'') + msg;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 2000);
+}
+
+// ========== TAB SWITCHING ==========
+function switchTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelector(`.tab-item[data-page="${name}"]`).classList.add('active');
+  // Refresh current page
+  if (name === 'home') renderHome();
+  else if (name === 'diary') renderDiaryList();
+  else if (name === 'album') renderPhotoGrid();
+  else if (name === 'anniversary') renderAnniversary();
+  else if (name === 'profile') renderProfile();
+}
+
+document.querySelectorAll('.tab-item').forEach(el => {
+  el.addEventListener('click', () => switchTab(el.dataset.page));
+});
+
+// ========== SHOW PAGE (sub-page) ==========
+function showPage(page, data) {
+  // Hide all pages, show the target
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  // For mood page standalone
+  if (page === 'mood') { renderMoodPage(); document.getElementById('page-mood').classList.add('active'); }
+  else if (page === 'board') { renderBoardPage(); document.getElementById('page-board').classList.add('active'); }
+  else { switchTab(page); }
+}
+
+// ========== RENDER HOME ==========
+function renderHome() {
+  const data = getData();
+  const c = data.couple;
+  document.getElementById('homeName1').textContent = c.name1;
+  document.getElementById('homeName2').textContent = c.name2;
+  document.getElementById('homeDays').textContent = c.startDate ? daysTogether(c.startDate) : 0;
+  document.getElementById('homeQuote').textContent = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+
+  // Stats
+  document.getElementById('homeStats').innerHTML =
+    `<div class="stat-item" onclick="switchTab('diary')"><span class="stat-number">${data.diaries.length}</span><span class="stat-label">📝 随笔</span></div>
+     <div class="stat-item" onclick="switchTab('album')"><span class="stat-number">${data.photos.length}</span><span class="stat-label">📸 照片</span></div>
+     <div class="stat-item"><span class="stat-number">${data.anniversaries.length}</span><span class="stat-label">🎉 纪念日</span></div>
+     <div class="stat-item"><span class="stat-number">${data.moods.length}</span><span class="stat-label">😊 心情</span></div>`;
+
+  // Anniversary
+  const startAnniv = data.anniversaries.find(a => a.isStart);
+  if (startAnniv) {
+    const days = daysTogether(startAnniv.date);
+    document.getElementById('homeAnniv').innerHTML =
+      `<div class="anniv-icon">💑</div>
+       <div class="anniv-info"><span class="anniv-name">${startAnniv.name}</span><span class="anniv-date">${startAnniv.date}</span></div>
+       <div class="anniv-countdown"><span class="anniv-days">${days}</span><span class="anniv-days-label">天 💕</span></div>`;
+  }
+
+  // Today mood
+  const todayMood = data.moods.find(m => m.dateStr === getTodayStr());
+  const moodSec = document.getElementById('homeMoodSection');
+  const moodCard = document.getElementById('homeMoodCard');
+  if (todayMood) {
+    moodSec.style.display = 'flex';
+    moodCard.style.display = 'flex';
+    moodCard.innerHTML = `<div class="mood-emoji">${todayMood.emoji||'😊'}</div>
+      <div class="mood-info"><span class="mood-author">${todayMood.author} 说：</span>
+      <span class="mood-note">${todayMood.note || '今天心情 '+todayMood.emoji}</span></div>`;
+  } else {
+    moodSec.style.display = 'none';
+    moodCard.style.display = 'none';
+  }
+
+  // Recent diary
+  const diarySec = document.getElementById('homeDiarySection');
+  const diaryCard = document.getElementById('homeDiaryCard');
+  if (data.diaries.length > 0) {
+    const d = data.diaries[0];
+    diarySec.style.display = 'flex';
+    diaryCard.style.display = 'block';
+    diaryCard.innerHTML = `<div class="diary-header"><span class="diary-title">${d.title||'无题'}</span><span class="diary-date">${new Date(d.createTime).toLocaleDateString()}</span></div>
+      <div class="diary-preview">${d.content}</div>
+      <div class="diary-footer"><span class="tag">${d.mood||'💕'}</span><span class="author">${d.author}</span></div>`;
+    diaryCard.onclick = () => showDiaryDetailById(d.id);
+  } else {
+    diarySec.style.display = 'none';
+    diaryCard.style.display = 'none';
+  }
+}
+
+// ========== DIARY ==========
+function renderDiaryList() {
+  const data = getData();
+  const list = document.getElementById('diaryList');
+  if (data.diaries.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-emoji">📝</div><div>还没有记录哦～\n快来写下第一篇吧！</div></div>';
+    return;
+  }
+  list.innerHTML = data.diaries.map(d =>
+    `<div class="diary-item" onclick="showDiaryDetailById('${d.id}')">
+      <div class="diary-header"><span class="diary-title">${d.title||'无题'}</span><span class="diary-date">${new Date(d.createTime).toLocaleString()}</span></div>
+      <div class="diary-preview">${d.content}</div>
+      <div class="diary-footer">
+        <span class="tag">${d.mood||'💕'}</span>
+        <span class="author">✍️ ${d.author}</span>
+        <span class="diary-delete" onclick="event.stopPropagation();deleteDiary('${d.id}')">🗑️</span>
+      </div>
+    </div>`
+  ).join('');
+}
+
+let _diaryEditId = null;
+let _diaryAuthor = '我';
+let _diaryMood = '💕';
+
+function openDiaryModal(id) {
+  _diaryEditId = id || null;
+  _diaryAuthor = getData().couple.nicknames?.me || '我';
+  _diaryMood = '💕';
+  document.getElementById('diaryTitle').value = '';
+  document.getElementById('diaryContent').value = '';
+  document.getElementById('diaryAuthorText').textContent = _diaryAuthor;
+  document.getElementById('diaryMoodDisplay').textContent = _diaryMood;
+
+  if (id) {
+    const d = getData().diaries.find(x => x.id === id);
+    if (d) {
+      document.getElementById('diaryTitle').value = d.title;
+      document.getElementById('diaryContent').value = d.content;
+      _diaryAuthor = d.author;
+      _diaryMood = d.mood || '💕';
+      document.getElementById('diaryAuthorText').textContent = _diaryAuthor;
+      document.getElementById('diaryMoodDisplay').textContent = _diaryMood;
+    }
+  }
+  document.getElementById('diaryModal').classList.add('show');
+}
+
+function toggleDiaryAuthor() {
+  const c = getData().couple;
+  const me = c.nicknames?.me || '我';
+  const ta = c.nicknames?.ta || 'TA';
+  _diaryAuthor = _diaryAuthor === me ? ta : me;
+  document.getElementById('diaryAuthorText').textContent = _diaryAuthor;
+}
+
+function saveDiary() {
+  const title = document.getElementById('diaryTitle').value.trim();
+  const content = document.getElementById('diaryContent').value.trim();
+  if (!title && !content) { toast('写点什么再保存吧～'); return; }
+
+  const data = getData();
+  if (_diaryEditId) {
+    const idx = data.diaries.findIndex(d => d.id === _diaryEditId);
+    if (idx >= 0) {
+      data.diaries[idx] = {...data.diaries[idx], title, content, mood:_diaryMood, author:_diaryAuthor, updateTime:Date.now()};
+    }
+  } else {
+    data.diaries.unshift({
+      id: genId('diary'), title, content, mood:_diaryMood, author:_diaryAuthor, images:[],
+      createTime: Date.now(), updateTime: Date.now()
+    });
+  }
+  saveData(data);
+  toast('保存成功 💕', 'success');
+  closeModal('diaryModal');
+  renderDiaryList();
+  renderHome();
+}
+
+function deleteDiary(id) {
+  if (!confirm('确定要删除这条回忆吗？😢')) return;
+  const data = getData();
+  data.diaries = data.diaries.filter(d => d.id !== id);
+  saveData(data);
+  toast('已删除');
+  renderDiaryList();
+  renderHome();
+}
+
+function showDiaryDetail() {
+  const data = getData();
+  if (data.diaries.length > 0) showDiaryDetailById(data.diaries[0].id);
+}
+
+function showDiaryDetailById(id) {
+  const data = getData();
+  const d = data.diaries.find(x => x.id === id);
+  if (!d) return;
+  const overlay = document.getElementById('detailOverlay');
+  document.getElementById('detailContent').innerHTML =
+    `<div class="detail-title">${d.title||'无题'}</div>
+     <div class="detail-meta"><span>${new Date(d.createTime).toLocaleString()}</span><span>|</span><span>✍️ ${d.author}</span></div>
+     <div style="margin-bottom:12px"><span class="tag">${d.mood||'💕'}</span></div>
+     <div class="detail-content">${d.content}</div>`;
+  document.getElementById('detailActions').innerHTML =
+    `<div class="action-btn" onclick="editDiaryFromDetail('${d.id}')">✏️ 编辑</div>
+     <div class="action-btn action-delete" onclick="deleteDiaryFromDetail('${d.id}')">🗑️ 删除</div>`;
+  overlay.classList.add('show');
+}
+
+function editDiaryFromDetail(id) {
+  closeDetail();
+  openDiaryModal(id);
+}
+
+function deleteDiaryFromDetail(id) {
+  closeDetail();
+  deleteDiary(id);
+}
+
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('show');
+}
+
+// ========== MOOD ==========
+function renderMoodPage() {
+  const data = getData();
+  const todayMood = data.moods.find(m => m.dateStr === getTodayStr());
+  let html = `<div class="page-header" style="position:sticky;top:0;z-index:100"><h1>😊 心情打卡</h1><p>记录每一天的心情颜色</p></div>`;
+  if (todayMood) {
+    html += `<div class="card" style="text-align:center">
+      <div style="font-size:72px">${todayMood.emoji}</div>
+      <div style="font-size:16px;font-weight:500">${todayMood.author} 今天心情 ${todayMood.emoji}</div>
+      ${todayMood.note ? '<div style="font-size:13px;color:var(--text-secondary);margin-top:8px">「'+todayMood.note+'」</div>' : ''}
+      <div style="margin-top:12px"><button class="btn-secondary" onclick="deleteTodayMood()">删除打卡</button></div>
+    </div>`;
+  } else {
+    html += `<div class="section-title">今天的心情</div>
+      <div class="mood-selector">`;
+    MOOD_LIST.forEach(m => {
+      html += `<div class="mood-option" onclick="selectMood('${m.emoji}','${m.label}')">
+        <span class="mood-option-emoji">${m.emoji}</span><span class="mood-option-label">${m.label}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="section-title">📅 最近心情</div>`;
+  if (data.moods.length === 0) {
+    html += `<div class="empty-state"><div class="empty-emoji">😊</div><div>还没有心情记录～</div></div>`;
+  } else {
+    data.moods.slice(0,20).forEach(m => {
+      html += `<div class="mood-history-item">
+        <span class="history-emoji">${m.emoji||'😶'}</span>
+        <div class="history-info">
+          <span class="history-date">${new Date(m.date).toLocaleString()}</span>
+          ${m.note ? '<span class="history-note">'+m.note+'</span>' : ''}
+        </div>
+      </div>`;
+    });
+  }
+  html += `<div style="height:20px"></div>`;
+
+  // Create or update page
+  let page = document.getElementById('page-mood');
+  if (!page) {
+    page = document.createElement('div');
+    page.id = 'page-mood';
+    page.className = 'page';
+    document.body.insertBefore(page, document.getElementById('tabBar'));
+  }
+  page.innerHTML = html;
+  page.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => { if (p.id !== 'page-mood') p.classList.remove('active'); });
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+}
+
+function selectMood(emoji, label) {
+  closeModal('moodPickerModal');
+  const note = prompt(`今天心情 ${emoji} ${label}\n记录一下想法（选填）：`);
+  const data = getData();
+  const c = data.couple;
+  data.moods.unshift({
+    id: genId('mood'), emoji, note: note||'', author: c.nicknames?.me||'我',
+    date: Date.now(), dateStr: getTodayStr()
+  });
+  saveData(data);
+  toast('打卡成功 💕', 'success');
+  renderMoodPage();
+  renderHome();
+}
+
+function deleteTodayMood() {
+  if (!confirm('删除今天的心情打卡？')) return;
+  const data = getData();
+  data.moods = data.moods.filter(m => m.dateStr !== getTodayStr());
+  saveData(data);
+  toast('已删除');
+  renderMoodPage();
+  renderHome();
+}
+
+// ========== BOARD ==========
+function renderBoardPage() {
+  const data = getData();
+  let html = `<div class="page-header"><h1>💬 留言板</h1><p>说给TA的悄悄话 💕</p></div>`;
+
+  if (data.messages.length === 0) {
+    html += `<div class="empty-state"><div class="empty-emoji">💬</div><div>还没有留言哦～\n快给TA留个言吧！</div></div>`;
+  } else {
+    data.messages.forEach(m => {
+      html += `<div class="msg-item">
+        <div class="msg-header">
+          <div class="msg-avatar">${m.author === 'TA' ? '😊' : '🥰'}</div>
+          <span class="msg-author">${m.author}</span>
+          <span class="msg-time">${new Date(m.createTime).toLocaleString()}</span>
+          <span style="cursor:pointer;font-size:14px" onclick="deleteMsg('${m.id}')">🗑️</span>
+        </div>
+        <div class="msg-content">${m.content}</div>
+        ${m.replies && m.replies.length > 0 ? '<div class="reply-list">'+m.replies.map(r =>
+          '<div class="reply-item"><span class="reply-author">'+r.author+'：</span>'+r.content+'</div>'
+        ).join('')+'</div>' : ''}
+        <div class="reply-btn" onclick="replyToMsg('${m.id}')">💬 回复</div>
+      </div>`;
+    });
+  }
+
+  html += `<div class="input-bar">
+    <div class="author-switch" onclick="toggleMsgAuthor()">✍️ <span id="msgAuthorText">${data.couple.nicknames?.me||'我'}</span></div>
+    <input id="msgInput" placeholder="给TA留言..." maxlength="500">
+    <button class="send-btn" onclick="sendMsg()">发送</button>
+  </div>`;
+  html += `<div style="height:70px"></div>`;
+
+  let page = document.getElementById('page-board');
+  if (!page) {
+    page = document.createElement('div');
+    page.id = 'page-board';
+    page.className = 'page';
+    document.body.insertBefore(page, document.getElementById('tabBar'));
+  }
+  page.innerHTML = html;
+  page.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => { if (p.id !== 'page-board') p.classList.remove('active'); });
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+}
+
+let _msgAuthor = '';
+
+function toggleMsgAuthor() {
+  const c = getData().couple;
+  const me = c.nicknames?.me || '我';
+  const ta = c.nicknames?.ta || 'TA';
+  _msgAuthor = !_msgAuthor || _msgAuthor === me ? ta : me;
+  document.getElementById('msgAuthorText').textContent = _msgAuthor;
+}
+
+function sendMsg() {
+  const input = document.getElementById('msgInput');
+  if (!input.value.trim()) { toast('写点什么呢～'); return; }
+  const data = getData();
+  const author = _msgAuthor || data.couple.nicknames?.me || '我';
+  data.messages.unshift({ id: genId('msg'), content: input.value.trim(), author, createTime: Date.now(), replies: [] });
+  saveData(data);
+  toast('发布成功 💕', 'success');
+  input.value = '';
+  renderBoardPage();
+}
+
+function deleteMsg(id) {
+  if (!confirm('删除这条留言？')) return;
+  const data = getData();
+  data.messages = data.messages.filter(m => m.id !== id);
+  saveData(data);
+  renderBoardPage();
+}
+
+function replyToMsg(id) {
+  const reply = prompt('写下你的回复：');
+  if (!reply || !reply.trim()) return;
+  const data = getData();
+  const msg = data.messages.find(m => m.id === id);
+  if (!msg) return;
+  const c = data.couple;
+  const author = msg.author === (c.nicknames?.me||'我') ? (c.nicknames?.ta||'TA') : (c.nicknames?.me||'我');
+  if (!msg.replies) msg.replies = [];
+  msg.replies.push({ id: genId('reply'), content: reply.trim(), author, createTime: Date.now() });
+  saveData(data);
+  toast('回复成功 💬', 'success');
+  renderBoardPage();
+}
+
+// ========== PHOTO ALBUM ==========
+function renderPhotoGrid() {
+  const data = getData();
+  const grid = document.getElementById('photoGrid');
+  if (data.photos.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="width:100%;text-align:center;padding:40px 0"><div class="empty-emoji">📸</div><div>还没有照片哦～\n快上传一张吧！</div></div>';
+    return;
+  }
+  grid.innerHTML = data.photos.map(p =>
+    `<div class="photo-item">
+      <img src="${p.url}" alt="photo">
+      ${p.desc ? '<div class="photo-overlay">'+p.desc+'</div>' : ''}
+      <div class="photo-delete" onclick="deletePhoto('${p.id}')">×</div>
+    </div>`
+  ).join('');
+}
+
+function uploadPhoto() {
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const url = ev.target.result;
+      const desc = prompt('给这张照片配一句话吧：') || '';
+      const data = getData();
+      const author = data.couple.nicknames?.me || '我';
+      data.photos.unshift({ id: genId('photo'), url, desc, author, createTime: Date.now() });
+      saveData(data);
+      toast('保存成功 📸', 'success');
+      renderPhotoGrid();
+      renderHome();
+    };
+    reader.readAsDataURL(file);
+  };
+  fileInput.click();
+}
+
+function deletePhoto(id) {
+  if (!confirm('删除这张照片？')) return;
+  const data = getData();
+  data.photos = data.photos.filter(p => p.id !== id);
+  saveData(data);
+  toast('已删除');
+  renderPhotoGrid();
+  renderHome();
+}
+
+// ========== ANNIVERSARY ==========
+function renderAnniversary() {
+  const data = getData();
+  const c = data.couple;
+
+  // Start card
+  if (c.startDate) {
+    const days = daysTogether(c.startDate);
+    document.getElementById('startCard').innerHTML =
+      `<div class="start-icon">💑</div>
+       <div class="start-info"><span class="start-label">我们在一起了</span><span class="start-date">${c.startDate}</span></div>
+       <div class="start-days"><span class="start-days-num">${days}</span><span class="start-days-label">天</span></div>`;
+  } else {
+    document.getElementById('startCard').innerHTML = '';
+  }
+
+  // Anniv list
+  const list = document.getElementById('annivList');
+  const otherAnnivs = data.anniversaries.filter(a => !a.isStart);
+  if (otherAnnivs.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-emoji">🎉</div><div>还没有添加纪念日哦～</div></div>';
+    return;
+  }
+
+  list.innerHTML = otherAnnivs.map(a => {
+    const diff = daysBetween(getTodayStr(), a.date);
+    const days = Math.abs(diff);
+    const label = diff >= 0 ? `还有 ${days} 天` : `已过 ${days} 天`;
+    return `<div class="anniv-list-item" onclick="editAnniv('${a.id}')">
+      <div class="anniv-list-icon">🎉</div>
+      <div class="anniv-list-info"><span class="anniv-list-name">${a.name}</span><span class="anniv-list-date">${a.date}</span></div>
+      <div class="anniv-list-countdown"><span class="anniv-list-days">${days}</span><span class="anniv-list-unit">天</span></div>
+    </div>`;
+  }).join('');
+}
+
+let _annivEditId = null;
+
+function openAnnivModal(id) {
+  _annivEditId = id || null;
+  document.getElementById('annivName').value = '';
+  document.getElementById('annivDate').value = getTodayStr();
+  if (id) {
+    const a = getData().anniversaries.find(x => x.id === id);
+    if (a) {
+      document.getElementById('annivName').value = a.name;
+      document.getElementById('annivDate').value = a.date;
+    }
+  }
+  document.getElementById('annivModal').classList.add('show');
+}
+
+function editAnniv(id) { openAnnivModal(id); }
+
+function saveAnniv() {
+  const name = document.getElementById('annivName').value.trim();
+  const date = document.getElementById('annivDate').value;
+  if (!name) { toast('请输入名称～'); return; }
+  if (!date) { toast('请选择日期～'); return; }
+
+  const data = getData();
+  if (_annivEditId) {
+    const idx = data.anniversaries.findIndex(a => a.id === _annivEditId);
+    if (idx >= 0) data.anniversaries[idx] = {...data.anniversaries[idx], name, date};
+    toast('已更新 ✨', 'success');
+  } else {
+    data.anniversaries.push({ id: genId('anniv'), name, date, isStart: false });
+    toast('添加成功 🎉', 'success');
+  }
+  saveData(data);
+  closeModal('annivModal');
+  renderAnniversary();
+  renderHome();
+}
+
+function deleteAnniv(id) {
+  if (!confirm('确定删除此纪念日？')) return;
+  const data = getData();
+  data.anniversaries = data.anniversaries.filter(a => a.id !== id);
+  saveData(data);
+  renderAnniversary();
+  renderHome();
+}
+
+// ========== PROFILE ==========
+function renderProfile() {
+  const data = getData();
+  const c = data.couple;
+  document.getElementById('profileInfo').innerHTML =
+    `<div class="profile-avatars">
+      <div><div class="profile-avatar">😊</div><span class="profile-name">${c.name1}</span></div>
+      <div class="profile-heart-icon">❤️</div>
+      <div><div class="profile-avatar">😊</div><span class="profile-name">${c.name2}</span></div>
+    </div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">💑 ${c.startDate || '未设置'}</div>
+    <div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px">
+      <span class="tag">叫我：${c.nicknames?.me||'我'}</span>
+      <span class="tag">叫TA：${c.nicknames?.ta||'TA'}</span>
+    </div>
+    <button class="btn-primary" onclick="openProfileEdit()">✏️ 编辑信息</button>`;
+}
+
+function openProfileEdit() {
+  const c = getData().couple;
+  const name2 = prompt('你的称呼：', c.name2);
+  if (!name2) return;
+  const name1 = prompt('TA的称呼：', c.name1);
+  if (!name1) return;
+  const me = prompt('你的昵称（留言板用）：', c.nicknames?.me || '我');
+  const ta = prompt('TA的昵称（留言板用）：', c.nicknames?.ta || 'TA');
+  const date = prompt('在一起的日子（YYYY-MM-DD）：', c.startDate);
+
+  const data = getData();
+  data.couple = { ...data.couple, name1, name2, startDate: date || c.startDate, nicknames: { me: me||'我', ta: ta||'TA' } };
+  // Update start anniversary
+  const startAnniv = data.anniversaries.find(a => a.isStart);
+  if (startAnniv) startAnniv.date = date || c.startDate;
+  else if (date) data.anniversaries.push({ id: genId('anniv'), name: '💑 在一起的日子', date, isStart: true });
+  saveData(data);
+  toast('保存成功 💕', 'success');
+  renderProfile();
+  renderHome();
+}
+
+// ========== DATA SYNC ==========
+function exportData() {
+  const str = JSON.stringify(getData(), null, 2);
+  navigator.clipboard.writeText(str).then(() => {
+    toast('已复制到剪贴板 ✅');
+    alert('📤 导出成功！数据已复制到剪贴板。\n请发送给TA，TA在导入页面粘贴即可同步。');
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast('已复制到剪贴板 ✅');
+    alert('📤 导出成功！数据已复制到剪贴板。\n请发送给TA，TA在导入页面粘贴即可同步。');
+  });
+}
+
+function openImportModal() {
+  document.getElementById('importText').value = '';
+  document.getElementById('importModal').classList.add('show');
+}
+
+function importFromClipboard() {
+  navigator.clipboard.readText().then(text => {
+    if (!text) { toast('剪贴板为空'); return; }
+    document.getElementById('importText').value = text;
+    submitImport();
+  }).catch(() => {
+    toast('无法读取剪贴板，请手动粘贴');
+  });
+}
+
+function submitImport() {
+  const text = document.getElementById('importText').value.trim();
+  if (!text) { toast('请输入数据'); return; }
+  try {
+    const data = JSON.parse(text);
+    if (!data.couple) { toast('数据格式无效'); return; }
+    if (!data.diaries) data.diaries = [];
+    if (!data.photos) data.photos = [];
+    if (!data.anniversaries) data.anniversaries = [];
+    if (!data.moods) data.moods = [];
+    if (!data.messages) data.messages = [];
+    saveData(data);
+    toast('导入成功 🎉', 'success');
+    closeModal('importModal');
+    renderHome();
+    renderProfile();
+  } catch(e) {
+    toast('数据格式错误：'+e.message);
+  }
+}
+
+// ========== CLEAR DATA ==========
+function clearAllData() {
+  if (!confirm('确定要清除所有数据吗？此操作不可恢复！')) return;
+  if (!confirm('再次确认：真的要清除所有回忆吗？😢')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  initDefaultData();
+  toast('已清除');
+  renderHome();
+  renderProfile();
+}
+
+// ========== MODAL HELPERS ==========
+function openMoodPicker() {
+  const grid = document.getElementById('moodPickerGrid');
+  grid.innerHTML = MOOD_LIST.map(m =>
+    `<div class="mood-option" style="width:calc(33.33% - 6px);padding:10px;cursor:pointer" onclick="selectDiaryMood('${m.emoji}')">
+      <span style="font-size:28px">${m.emoji}</span>
+      <span style="font-size:11px;color:var(--text-secondary)">${m.label}</span>
+    </div>`
+  ).join('');
+  document.getElementById('moodPickerModal').classList.add('show');
+}
+
+function selectDiaryMood(emoji) {
+  _diaryMood = emoji;
+  document.getElementById('diaryMoodDisplay').textContent = emoji;
+  closeModal('moodPickerModal');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+// Close modals by clicking overlay
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+});
+
+// ========== INIT ==========
+// Create initial data if needed
+if (!localStorage.getItem(STORAGE_KEY)) initDefaultData();
+
+// Also create mood/board pages if not present
+document.addEventListener('DOMContentLoaded', function() {
+  // Create mood page container
+  if (!document.getElementById('page-mood')) {
+    const moodPage = document.createElement('div');
+    moodPage.id = 'page-mood';
+    moodPage.className = 'page';
+    document.body.insertBefore(moodPage, document.getElementById('tabBar'));
+  }
+  // Create board page container
+  if (!document.getElementById('page-board')) {
+    const boardPage = document.createElement('div');
+    boardPage.id = 'page-board';
+    boardPage.className = 'page';
+    document.body.insertBefore(boardPage, document.getElementById('tabBar'));
+  }
+
+  renderHome();
+});
+
+// Handle keyboard: Enter to send message
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('page-board').classList.contains('active')) {
+    const input = document.getElementById('msgInput');
+    if (input && document.activeElement === input) sendMsg();
+  }
+});
+
+console.log('💕 恋爱日常记录 v1.0.0 已加载！数据存储在 localStorage 中。');
+</script>
+</body>
+</html>

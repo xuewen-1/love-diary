@@ -1,0 +1,259 @@
+/** 💕 恋爱日常记录 - 全局样式 */
+
+/* ===== CSS 变量定义（粉色/暖色系） ===== */
+page {
+  --primary: #FF8A9E;
+  --primary-light: #FFB6C1;
+  --primary-dark: #FF6B81;
+  --primary-bg: #FFF5F7;
+  --card-bg: #FFFFFF;
+  --text-primary: #5D4037;
+  --text-secondary: #9E7D7D;
+  --text-light: #C9A9A9;
+  --shadow: 0 4rpx 20rpx rgba(255, 138, 158, 0.15);
+  --shadow-sm: 0 2rpx 8rpx rgba(255, 138, 158, 0.1);
+  --radius: 24rpx;
+  --radius-sm: 16rpx;
+  --radius-xs: 12rpx;
+  --font-lg: 32rpx;
+  --font-md: 28rpx;
+  --font-sm: 24rpx;
+  --font-xs: 22rpx;
+  --spacing: 30rpx;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-size: var(--font-md);
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* ===== 公用样式 ===== */
+.page-container {
+  min-height: 100vh;
+  padding-bottom: 20rpx;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  margin: 20rpx var(--spacing);
+  padding: 30rpx;
+}
+
+.card-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20rpx;
+}
+
+/* ===== 按钮 ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 48rpx;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: var(--font-md);
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 129, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 36rpx;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  border-radius: 50rpx;
+  font-size: var(--font-sm);
+  border: 2rpx solid var(--primary-light);
+}
+
+.btn-small {
+  padding: 12rpx 28rpx;
+  font-size: var(--font-xs);
+}
+
+/* ===== 输入框 ===== */
+.input-field {
+  width: 100%;
+  padding: 24rpx;
+  background: var(--primary-bg);
+  border-radius: var(--radius-xs);
+  border: 2rpx solid transparent;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  border-color: var(--primary-light);
+  outline: none;
+}
+
+.textarea-field {
+  width: 100%;
+  padding: 24rpx;
+  background: var(--primary-bg);
+  border-radius: var(--radius-xs);
+  border: 2rpx solid transparent;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  min-height: 200rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 爱心装饰 ===== */
+.heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30rpx 0;
+  color: var(--primary-light);
+  font-size: 28rpx;
+}
+
+.heart-divider::before,
+.heart-divider::after {
+  content: '';
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(to right, transparent, var(--primary-light), transparent);
+  margin: 0 20rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+  color: var(--text-light);
+}
+
+.empty-state .emoji {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-state .text {
+  font-size: var(--font-md);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* ===== 浮动按钮 ===== */
+.fab {
+  position: fixed;
+  right: 30rpx;
+  bottom: 120rpx;
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  box-shadow: 0 6rpx 24rpx rgba(255, 107, 129, 0.4);
+  z-index: 999;
+}
+
+.fab:active {
+  transform: scale(0.92);
+}
+
+/* ===== 动画 ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease both;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.heart-beat {
+  animation: heartBeat 1s ease infinite;
+}
+
+/* ===== Toast 提示 ===== */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  padding: 20rpx 36rpx;
+  border-radius: 16rpx;
+  font-size: var(--font-sm);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ===== 标签 ===== */
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  border-radius: 30rpx;
+  font-size: var(--font-xs);
+  margin: 4rpx;
+}
+
+/* ===== 表单弹窗（共用） ===== */
+.modal-form {
+  text-align: left;
+}
+
+.modal-form-title {
+  display: block;
+  text-align: center;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 30rpx;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  margin-bottom: 8rpx;
+}
+
+.date-display {
+  color: var(--text-primary);
+}
+
+.date-picker {
+  display: block;
+}

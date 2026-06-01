@@ -1,0 +1,163 @@
+<!-- 💕 设置页 -->
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">⚙️ 设置</text>
+    <text class="page-subtitle">管理你们的恋爱小窝</text>
+  </view>
+
+  <!-- ===== 情侣信息展示（点击名称可编辑） ===== -->
+  <view class="profile-card">
+    <view class="profile-avatars">
+      <view class="profile-avatar-item" bindtap="uploadAvatar" data-target="avatar1">
+        <view class="profile-avatar">
+          <image wx:if="{{fmt.isImageUrl(couple.avatar1)}}" src="{{couple.avatar1}}" mode="aspectFill" style="width:100%;height:100%;border-radius:50%"></image>
+          <text wx:else>😊</text>
+        </view>
+        <text class="profile-name">{{couple.name1 || 'TA'}}</text>
+      </view>
+      <view class="profile-heart">❤️</view>
+      <view class="profile-avatar-item" bindtap="uploadAvatar" data-target="avatar2">
+        <view class="profile-avatar">
+          <image wx:if="{{fmt.isImageUrl(couple.avatar2)}}" src="{{couple.avatar2}}" mode="aspectFill" style="width:100%;height:100%;border-radius:50%"></image>
+          <text wx:else>😊</text>
+        </view>
+        <text class="profile-name">{{couple.name2 || '你'}}</text>
+      </view>
+    </view>
+
+    <!-- 可编辑的字段列表（点击弹出iOS原生输入框） -->
+    <view class="editable-list">
+      <view class="editable-item" bindtap="editField" data-field="name2" data-title="你的称呼" data-value="{{couple.name2 || '你'}}">
+        <text class="editable-label">你的称呼</text>
+        <view class="editable-value-wrap">
+          <text class="editable-value">{{couple.name2 || '你'}}</text>
+          <text class="editable-arrow">›</text>
+        </view>
+      </view>
+      <view class="editable-item" bindtap="editField" data-field="name1" data-title="TA的称呼" data-value="{{couple.name1 || 'TA'}}">
+        <text class="editable-label">TA的称呼</text>
+        <view class="editable-value-wrap">
+          <text class="editable-value">{{couple.name1 || 'TA'}}</text>
+          <text class="editable-arrow">›</text>
+        </view>
+      </view>
+      <view class="editable-item" bindtap="editField" data-field="nicknameMe" data-title="你的昵称" data-value="{{couple.nicknames.me || '我'}}">
+        <text class="editable-label">你的昵称（留言用）</text>
+        <view class="editable-value-wrap">
+          <text class="editable-value">{{couple.nicknames.me || '我'}}</text>
+          <text class="editable-arrow">›</text>
+        </view>
+      </view>
+      <view class="editable-item" bindtap="editField" data-field="nicknameTa" data-title="TA的昵称" data-value="{{couple.nicknames.ta || 'TA'}}">
+        <text class="editable-label">TA的昵称（留言用）</text>
+        <view class="editable-value-wrap">
+          <text class="editable-value">{{couple.nicknames.ta || 'TA'}}</text>
+          <text class="editable-arrow">›</text>
+        </view>
+      </view>
+      <view class="editable-item" bindtap="editDate">
+        <text class="editable-label">在一起的日子</text>
+        <view class="editable-value-wrap">
+          <text class="editable-value">{{couple.startDate || '未设置'}}</text>
+          <text class="editable-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="edit-btn-wrap">
+      <view class="btn-primary" bindtap="saveAllSettings">💾 保存全部修改</view>
+    </view>
+  </view>
+
+  <!-- ===== 数据同步 ===== -->
+  <view class="card">
+    <text class="card-title">📤 数据同步</text>
+    <text class="card-desc">两人各用手机时，通过导出/导入同步数据</text>
+    <view class="sync-actions">
+      <view class="sync-btn" bindtap="onExportToFile">
+        <text class="sync-btn-icon">📤</text>
+        <text class="sync-btn-label">导出数据</text>
+        <text class="sync-btn-desc">分享文件给TA</text>
+      </view>
+      <view class="sync-btn" bindtap="openImport">
+        <text class="sync-btn-icon">📥</text>
+        <text class="sync-btn-label">导入数据</text>
+        <text class="sync-btn-desc">从TA的分享导入</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 云存储用量 ===== -->
+  <view class="card">
+    <text class="card-title">☁️ 云存储用量</text>
+    <view class="storage-bar-wrap">
+      <view class="storage-bar">
+        <view class="storage-bar-fill" style="width:{{storage.percent}}%"></view>
+      </view>
+      <view class="storage-info">
+        <text>已用：{{storage.usedText}}</text>
+        <text>剩余：{{storage.remainingText}}</text>
+      </view>
+      <text class="storage-detail">共 {{storage.count}} 张照片 | 数据库额度 1GB（约5000张）</text>
+    </view>
+  </view>
+
+  <!-- ===== 关于 ===== -->
+  <view class="card">
+    <text class="card-title">💕 关于</text>
+    <view class="about-item">
+      <text class="about-label">版本</text>
+      <text class="about-value">v1.0.0</text>
+    </view>
+    <view class="about-item">
+      <text class="about-label">说明</text>
+      <text class="about-value">为两个人打造的恋爱小窝💑</text>
+    </view>
+    <view class="about-item">
+      <text class="about-label">数据</text>
+      <text class="about-value">所有数据保存在本地，请放心使用</text>
+    </view>
+  </view>
+
+  <!-- ===== 危险操作 ===== -->
+  <view class="danger-zone">
+    <view class="danger-btn" bindtap="clearAllData">⚠️ 清除所有数据</view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+
+  <!-- ===== 导入弹窗 ===== -->
+  <view class="modal-overlay" wx:if="{{showImportModal}}" bindtap="closeImportModal">
+    <view class="modal-content modal-import" catchtap="stopPropagation">
+      <text class="modal-title">📥 导入数据</text>
+      <text class="modal-desc">选择一种方式导入数据</text>
+
+      <view class="import-methods">
+        <view class="import-method" bindtap="onImportFromFile">
+          <text class="import-method-icon">📁</text>
+          <text>从文件导入（推荐）</text>
+        </view>
+        <view class="import-method" bindtap="onImportFromClipboard">
+          <text class="import-method-icon">📋</text>
+          <text>从剪贴板导入</text>
+        </view>
+      </view>
+
+      <view class="heart-divider">或者手动粘贴</view>
+
+      <textarea
+        class="textarea-field"
+        placeholder="在此粘贴数据..."
+        value="{{importText}}"
+        bindinput="onImportInput"
+        style="min-height:160rpx"
+      />
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="closeImportModal">取消</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="submitImport">导入</view>
+      </view>
+    </view>
+  </view>
+</view>

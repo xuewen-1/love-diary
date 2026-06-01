@@ -1,0 +1,83 @@
+<!-- 💕 纪念日 -->
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">🎉 纪念日</text>
+    <text class="page-subtitle">记住每一个值得庆祝的日子</text>
+  </view>
+
+  <!-- 在一起的日子（大卡片）点击可编辑 -->
+  <view class="start-card" wx:if="{{couple.startDate}}" bindtap="editStartAnniv">
+    <view class="start-icon">💑</view>
+    <view class="start-info">
+      <text class="start-label">我们在一起了</text>
+      <text class="start-date">{{fmt.formatDate(couple.startDate)}}</text>
+    </view>
+    <view class="start-days">
+      <text class="start-days-num">{{daysTogether}}</text>
+      <text class="start-days-label">天</text>
+    </view>
+  </view>
+
+  <!-- 纪念日列表 -->
+  <view class="anniv-list" wx:if="{{anniversaries.length > 0}}">
+    <view
+      class="anniv-item fade-in"
+      wx:for="{{anniversaries}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="editItem"
+      bindlongpress="deleteItem"
+    >
+      <view class="anniv-item-icon">{{item.isStart ? '💑' : '🎉'}}</view>
+      <view class="anniv-item-info">
+        <text class="anniv-item-name">{{item.name}}</text>
+        <text class="anniv-item-date">{{fmt.formatDate(item.date)}}</text>
+      </view>
+      <view class="anniv-item-countdown">
+        <text class="anniv-item-days">{{item.countdown.days}}</text>
+        <text class="anniv-item-unit">天</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{anniversaries.length === 0}}">
+    <view class="emoji">🎉</view>
+    <view class="text">还没有添加纪念日哦～</view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab" bindtap="openAdd">➕</view>
+
+  <!-- 新增/编辑弹窗 -->
+  <view class="modal-overlay" wx:if="{{showAddModal}}" bindtap="closeModal">
+    <view class="modal-content modal-form" catchtap="stopPropagation">
+      <text class="modal-form-title">{{editingId ? '✏️ 编辑纪念日' : '🎉 添加纪念日'}}</text>
+
+      <view class="form-group">
+        <text class="form-label">名称</text>
+        <view class="input-field editable-input" bindtap="editAnnivName">
+          <text class="editable-input-text" wx:if="{{editName}}">{{editName}}</text>
+          <text class="editable-input-placeholder" wx:else>给纪念日起个名字</text>
+          <text class="editable-input-arrow">✏️</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">日期</text>
+        <picker class="date-picker" mode="date" value="{{editDate}}" bindchange="onDateChange">
+          <view class="input-field date-input">
+            {{editDate || '请选择日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="closeModal">取消</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="saveAnniversary">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

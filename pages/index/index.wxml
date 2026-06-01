@@ -1,0 +1,123 @@
+<!-- 💕 首页 - 数据总览 + 快捷入口 -->
+<import src="../../utils/format.wxs" />
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+
+  <!-- 顶部：情侣头像 & 基本信息 -->
+  <view class="header-card">
+    <view class="header-avatars">
+      <view class="avatar-wrapper">
+        <view class="avatar">
+          <image wx:if="{{fmt.isImageUrl(couple.avatar1)}}" src="{{couple.avatar1}}" mode="aspectFill" style="width:100%;height:100%;border-radius:50%"></image>
+          <text wx:else>{{couple.avatar2 ? '😊' : '😊'}}</text>
+        </view>
+        <text class="avatar-name">{{couple.name1 || 'TA'}}</text>
+      </view>
+      <view class="heart-icon heart-beat">💕</view>
+      <view class="avatar-wrapper">
+        <view class="avatar">
+          <image wx:if="{{fmt.isImageUrl(couple.avatar2)}}" src="{{couple.avatar2}}" mode="aspectFill" style="width:100%;height:100%;border-radius:50%"></image>
+          <text wx:else>😊</text>
+        </view>
+        <text class="avatar-name">{{couple.name2 || '你'}}</text>
+      </view>
+    </view>
+    <view class="days-badge">
+      <text class="days-number">{{daysTogether}}</text>
+      <text class="days-label">天在一起</text>
+    </view>
+  </view>
+
+  <!-- 浪漫文案 -->
+  <view class="quote-card fade-in">
+    <text class="quote-text">{{quote}}</text>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-grid">
+    <view class="stat-item" bindtap="viewAllDiaries">
+      <text class="stat-number">{{stats.diaries}}</text>
+      <text class="stat-label">📝 随笔</text>
+    </view>
+    <view class="stat-item" bindtap="viewAllPhotos">
+      <text class="stat-number">{{stats.photos}}</text>
+      <text class="stat-label">📸 照片</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.anniversaries}}</text>
+      <text class="stat-label">🎉 纪念日</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.moods}}</text>
+      <text class="stat-label">😊 心情</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="section-title">
+    <text class="section-title-text">✨ 快捷入口</text>
+  </view>
+  <view class="quick-entries">
+    <view
+      class="quick-item"
+      wx:for="{{quickEntries}}"
+      wx:key="title"
+      data-page="{{item.page}}"
+      bindtap="navigateTo"
+    >
+      <view class="quick-icon">{{item.icon}}</view>
+      <text class="quick-label">{{item.title}}</text>
+    </view>
+  </view>
+
+  <!-- 纪念日倒计时 -->
+  <view class="section-title">
+    <text class="section-title-text">🎯 纪念日</text>
+  </view>
+  <view class="anniv-card" wx:if="{{upcomingAnniv}}">
+    <view class="anniv-icon">{{upcomingAnniv.isStart ? '💑' : '🎉'}}</view>
+    <view class="anniv-info">
+      <text class="anniv-name">{{upcomingAnniv.name}}</text>
+      <text class="anniv-date">{{fmt.formatDate(upcomingAnniv.date)}}</text>
+    </view>
+    <view class="anniv-countdown">
+      <text class="anniv-days">{{upcomingAnniv.countdown.days}}</text>
+      <text class="anniv-days-label">{{upcomingAnniv.isStart ? '天 💕' : '天后'}}</text>
+    </view>
+  </view>
+
+  <!-- 今日心情 -->
+  <view class="section-title" wx:if="{{todayMood}}">
+    <text class="section-title-text">😊 今日心情</text>
+  </view>
+  <view class="mood-card" wx:if="{{todayMood}}" bindtap="navigateTo" data-page="/pages/mood/mood">
+    <text class="mood-emoji">{{todayMood.emoji}}</text>
+    <view class="mood-info">
+      <text class="mood-author">{{todayMood.author}} 说：</text>
+      <text class="mood-note" wx:if="{{todayMood.note}}">{{todayMood.note}}</text>
+      <text class="mood-note" wx:else>今天心情 {{todayMood.emoji}}~</text>
+    </view>
+  </view>
+
+  <!-- 最近随笔 -->
+  <view class="section-title" wx:if="{{recentDiary}}">
+    <text class="section-title-text">📝 最近随笔</text>
+    <text class="section-more" bindtap="viewAllDiaries">更多 ›</text>
+  </view>
+  <view class="diary-preview-card" wx:if="{{recentDiary}}"
+        data-page="/pages/diary/detail/detail?id={{recentDiary.id}}" bindtap="navigateTo">
+    <view class="diary-preview-header">
+      <text class="diary-preview-title">{{recentDiary.title || '无题'}}</text>
+      <text class="diary-preview-date">{{fmt.formatDateTime(recentDiary.createTime)}}</text>
+    </view>
+    <text class="diary-preview-content">{{fmt.truncate(recentDiary.content, 80)}}</text>
+    <view class="diary-preview-footer">
+      <text class="tag">{{recentDiary.mood || '💕'}}</text>
+      <text class="diary-preview-author">—— {{recentDiary.author}}</text>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view class="bottom-spacer"></view>
+</view>

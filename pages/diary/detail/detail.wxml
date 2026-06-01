@@ -1,0 +1,59 @@
+<!-- 💕 日常随笔 - 详情页 -->
+<wxs module="fmt" src="../../../utils/format.wxs" />
+
+<view class="page-container">
+  <!-- 加载中 -->
+  <view class="empty-state" wx:if="{{!diary}}">
+    <view class="emoji">😢</view>
+    <view class="text">没有找到这篇随笔</view>
+  </view>
+
+  <!-- 日记内容 -->
+  <view class="detail-container" wx:if="{{diary}}">
+    <!-- 标题 -->
+    <view class="detail-header">
+      <text class="detail-title">{{diary.title || '无题'}}</text>
+      <view class="detail-meta">
+        <text class="detail-date">{{diary.createTimeStr || diary.createDateStr || ''}}</text>
+        <text class="detail-divider">|</text>
+        <text class="detail-author">✍️ {{diary.authorName || '未知'}}</text>
+      </view>
+    </view>
+
+    <!-- 心情标签 -->
+    <view class="detail-mood-tag" wx:if="{{diary.mood}}">
+      <text>今日心情 {{diary.mood}}</text>
+    </view>
+
+    <!-- 正文 -->
+    <view class="detail-content">
+      <text class="detail-text">{{diary.content}}</text>
+    </view>
+
+    <!-- 图片 -->
+    <view class="detail-images" wx:if="{{diary.images && diary.images.length > 0}}">
+      <image
+        class="detail-image"
+        wx:for="{{diary.images}}"
+        wx:key="index"
+        src="{{item}}"
+        mode="aspectFill"
+        data-url="{{item}}"
+        bindtap="previewImage"
+      />
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="detail-footer">
+      <view class="heart-divider">♥ 珍藏在心 ♥</view>
+      <view class="detail-actions">
+        <view class="action-btn" bindtap="editDiary">
+          <text>✏️ 编辑</text>
+        </view>
+        <view class="action-btn action-delete" bindtap="deleteDiary">
+          <text>🗑️ 删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

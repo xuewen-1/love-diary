@@ -1,0 +1,298 @@
+/** 💕 设置页样式 */
+
+.page-header {
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 情侣信息卡片 */
+.profile-card {
+  margin: 20rpx 30rpx;
+  padding: 36rpx 30rpx 24rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.profile-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30rpx;
+  margin-bottom: 24rpx;
+}
+
+.profile-avatar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  background: var(--primary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+  border: 3rpx solid var(--primary-light);
+}
+
+.profile-name {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profile-heart {
+  font-size: 44rpx;
+  margin-bottom: 20rpx;
+  animation: heartBeat 1.5s ease infinite;
+}
+
+/* ===== 可编辑列表 ===== */
+.editable-list {
+  text-align: left;
+  margin: 10rpx 0;
+  border-top: 2rpx solid var(--primary-bg);
+}
+
+.editable-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 16rpx;
+  border-bottom: 2rpx solid var(--primary-bg);
+  min-height: 80rpx;
+}
+
+.editable-item:active {
+  background: var(--primary-bg);
+}
+
+.editable-label {
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.editable-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  max-width: 55%;
+  overflow: hidden;
+}
+
+.editable-value {
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.editable-arrow {
+  font-size: 32rpx;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.edit-btn-wrap {
+  margin-top: 24rpx;
+  display: flex;
+  justify-content: center;
+}
+
+/* 卡片通用 */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  display: block;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.card-desc {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  margin-bottom: 24rpx;
+}
+
+/* 数据同步 */
+.sync-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sync-btn {
+  flex: 1;
+  padding: 28rpx 16rpx;
+  background: var(--primary-bg);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  border: 2rpx solid rgba(255, 182, 193, 0.3);
+}
+
+.sync-btn:active {
+  background: var(--primary-light);
+  transform: scale(0.96);
+}
+
+.sync-btn-icon {
+  display: block;
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.sync-btn-label {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sync-btn-desc {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}
+
+/* 关于 */
+.about-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid var(--primary-bg);
+}
+
+.about-item:last-child {
+  border-bottom: none;
+}
+
+.about-label {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.about-value {
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+  text-align: right;
+  max-width: 60%;
+}
+
+/* 危险操作 */
+.danger-zone {
+  margin: 20rpx 30rpx;
+}
+
+.danger-btn {
+  padding: 24rpx;
+  text-align: center;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  color: #e74c3c;
+  font-size: var(--font-sm);
+  border: 2rpx solid #f5b7b1;
+  margin: 12rpx 14px;
+  cursor: pointer;
+}
+
+.danger-btn:active {
+  background: #fde8e8;
+}
+
+/* 导入弹窗 */
+.import-methods {
+  display: flex;
+  gap: 16rpx;
+  margin: 20rpx 0;
+}
+
+.import-method {
+  flex: 1;
+  padding: 24rpx 16rpx;
+  background: var(--primary-bg);
+  border-radius: var(--radius-xs);
+  text-align: center;
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+}
+
+.import-method:active {
+  background: var(--primary-light);
+}
+
+.import-method-icon {
+  display: block;
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.bottom-spacer {
+  height: 60rpx;
+}
+
+/* 存储用量条 */
+.storage-bar-wrap {
+  margin-top: 8rpx;
+}
+
+.storage-bar {
+  height: 20rpx;
+  background: var(--primary-bg);
+  border-radius: 10rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.storage-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
+  border-radius: 10rpx;
+  transition: width 0.5s;
+}
+
+.storage-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.storage-detail {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}

@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/diary/diary",
+    "pages/diary/edit/edit",
+    "pages/diary/detail/detail",
+    "pages/album/album",
+    "pages/anniversary/anniversary",
+    "pages/mood/mood",
+    "pages/board/board",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "💕 恋爱日常",
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#FF8A9E",
+    "backgroundColor": "#FFF5F7",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#C9A9A9",
+    "selectedColor": "#FF6B81",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/diary/diary",
+        "text": "记录",
+        "iconPath": "images/tab-diary.png",
+        "selectedIconPath": "images/tab-diary-active.png"
+      },
+      {
+        "pagePath": "pages/album/album",
+        "text": "相册",
+        "iconPath": "images/tab-album.png",
+        "selectedIconPath": "images/tab-album-active.png"
+      },
+      {
+        "pagePath": "pages/anniversary/anniversary",
+        "text": "纪念日",
+        "iconPath": "images/tab-anniversary.png",
+        "selectedIconPath": "images/tab-anniversary-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "设置",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

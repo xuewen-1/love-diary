@@ -1,0 +1,7 @@
+{
+  "desc": "关于此文件的更信息，请文档中的 sitemap",
+  "rules": [{
+    "action": "allow",
+    "page": "*"
+  }]
+}

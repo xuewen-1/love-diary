@@ -1,0 +1,82 @@
+<!-- 💕 日常随笔 - 编辑页 -->
+<view class="page-container">
+  <view class="edit-form">
+
+    <!-- 标题（点击弹窗编辑，兼容iOS） -->
+    <view class="form-group">
+      <view class="input-field clickable-input" bindtap="editTitle">
+        <text wx:if="{{title}}" class="clickable-input-text">{{title}}</text>
+        <text wx:else class="clickable-input-placeholder">给这篇随笔取个标题吧 ✨</text>
+        <text class="clickable-input-arrow">✏️</text>
+      </view>
+    </view>
+
+    <!-- 内容 -->
+    <view class="form-group">
+      <textarea
+        class="textarea-field"
+        placeholder="今天发生了什么呢？写下来吧～ 📝"
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="5000"
+        auto-height
+      />
+    </view>
+
+    <!-- 操作栏 -->
+    <view class="toolbar">
+      <!-- 心情选择 -->
+      <view class="tool-item" bindtap="openMoodPicker">
+        <text class="tool-emoji">{{mood}}</text>
+        <text class="tool-label">心情</text>
+      </view>
+
+      <!-- 添加图片 -->
+      <view class="tool-item" bindtap="chooseImage">
+        <text class="tool-emoji">📷</text>
+        <text class="tool-label">照片</text>
+      </view>
+
+      <!-- 切换作者 -->
+      <view class="tool-item" bindtap="switchAuthor">
+        <text class="tool-emoji">✍️</text>
+        <text class="tool-label">{{author}}</text>
+      </view>
+    </view>
+
+    <!-- 已选图片 -->
+    <view class="image-list" wx:if="{{images.length > 0}}">
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage"/>
+        <view class="image-remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+    </view>
+
+    <!-- 保存按钮 -->
+    <view class="save-area">
+      <view class="btn-primary save-btn" bindtap="saveDiary">
+        <text wx:if="{{!saving}}">💾 保存日记</text>
+        <text wx:else>保存中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 心情选择器弹窗 -->
+  <view class="mood-picker-overlay" wx:if="{{showMoodPicker}}" bindtap="closeMoodPicker">
+    <view class="mood-picker" catchtap="stopPropagation">
+      <text class="mood-picker-title">今天的心情是？</text>
+      <view class="mood-grid">
+        <view
+          class="mood-option"
+          wx:for="{{moodList}}"
+          wx:key="label"
+          data-emoji="{{item.emoji}}"
+          bindtap="selectMood"
+        >
+          <text class="mood-option-emoji">{{item.emoji}}</text>
+          <text class="mood-option-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

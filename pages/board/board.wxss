@@ -1,0 +1,179 @@
+/** 💕 互动留言板样式 */
+
+.page-header {
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 留言列表 */
+.msg-list {
+  padding: 0 30rpx 200rpx;
+}
+
+.msg-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 24rpx 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.msg-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.msg-avatar {
+  font-size: 40rpx;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-bg);
+  border-radius: 50%;
+}
+
+.msg-author-info {
+  flex: 1;
+}
+
+.msg-author {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.msg-time {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-light);
+}
+
+.msg-delete {
+  font-size: 28rpx;
+  padding: 8rpx;
+}
+
+.msg-delete:active {
+  transform: scale(1.2);
+}
+
+.msg-content {
+  display: block;
+  font-size: var(--font-md);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding-left: 68rpx;
+}
+
+/* 回复 */
+.reply-list {
+  margin: 16rpx 0 0 68rpx;
+  padding: 16rpx;
+  background: var(--primary-bg);
+  border-radius: var(--radius-xs);
+}
+
+.reply-item {
+  padding: 6rpx 0;
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+.reply-author {
+  color: var(--primary-dark);
+  font-weight: 500;
+}
+
+.reply-content {
+  color: var(--text-secondary);
+}
+
+.msg-actions {
+  padding-left: 68rpx;
+  margin-top: 12rpx;
+}
+
+.reply-btn {
+  display: inline-block;
+  font-size: var(--font-xs);
+  color: var(--text-light);
+  padding: 6rpx 16rpx;
+}
+
+.reply-btn:active {
+  color: var(--primary-dark);
+}
+
+/* 底部输入栏 */
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 16rpx 30rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom, 0px));
+  border-top: 2rpx solid var(--primary-bg);
+  z-index: 100;
+}
+
+.input-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.author-switch {
+  padding: 12rpx 16rpx;
+  background: var(--primary-bg);
+  border-radius: 50rpx;
+  font-size: var(--font-xs);
+  color: var(--primary-dark);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.author-switch:active {
+  background: var(--primary-light);
+}
+
+.input-bar-input {
+  flex: 1;
+  padding: 16rpx 24rpx;
+  background: var(--primary-bg);
+  border-radius: 50rpx;
+  font-size: var(--font-sm);
+  border: none;
+  outline: none;
+}
+
+.send-btn {
+  padding: 16rpx 32rpx;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.send-btn:active {
+  opacity: 0.8;
+}

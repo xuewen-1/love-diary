@@ -1,0 +1,48 @@
+<!-- 💕 甜蜜相册 - 云互通版（base64存数据库） -->
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">📸 甜蜜相册</text>
+    <text class="page-subtitle">两人共享每一刻</text>
+  </view>
+
+  <view class="cloud-tip" wx:if="{{errorMsg}}">
+    <text class="cloud-tip-icon">☁️</text>
+    <text class="cloud-tip-text">{{errorMsg}}</text>
+  </view>
+
+  <view class="timeline" wx:if="{{timeline.length > 0}}">
+    <view class="timeline-group" wx:for="{{timeline}}" wx:key="date">
+      <view class="timeline-date">
+        <view class="timeline-dot"></view>
+        <text class="timeline-date-text">{{item.date}}</text>
+      </view>
+      <view class="timeline-photos">
+        <view
+          class="timeline-photo-item"
+          wx:for="{{item.items}}" wx:key="_id"
+          data-url="{{item.imageData}}"
+          data-id="{{item._id}}"
+          bindtap="previewPhoto"
+          bindlongpress="deletePhoto"
+        >
+          <image class="timeline-photo-img" src="{{item.imageData}}" mode="aspectFill"/>
+        </view>
+      </view>
+      <view class="timeline-meta">
+        <text class="timeline-author">📸 {{item.items[0].authorName || '未知'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading && !errorMsg}}">
+    <view class="emoji">📸</view>
+    <view class="text">还没有照片哦～\n快上传第一张吧！</view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{loading}}">
+    <view class="emoji">☁️</view>
+    <view class="text">加载中...</view>
+  </view>
+
+  <view class="fab" bindtap="uploadPhoto">📷</view>
+</view>

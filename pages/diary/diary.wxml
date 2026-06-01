@@ -1,0 +1,56 @@
+<!-- 💕 日常随笔 - 列表页 -->
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">📝 日常随笔</text>
+    <text class="page-subtitle">记录我们的点点滴滴</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="diary-list" wx:if="{{diaries.length > 0}}">
+    <view
+      class="diary-item fade-in"
+      wx:for="{{diaries}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goToDetail"
+    >
+      <view class="diary-item-header">
+        <text class="diary-item-title">{{item.title || '无题'}}</text>
+        <text class="diary-item-date">{{item.createTimeStr || ''}}</text>
+      </view>
+      <text class="diary-item-preview">{{fmt.truncate(item.content, 100)}}</text>
+      <view class="diary-item-footer">
+        <text class="tag">{{item.mood || '💕'}}</text>
+        <text class="diary-item-author">✍️ {{item.authorName || '未知'}}</text>
+        <text class="diary-item-delete" data-id="{{item._id}}" bindtap="confirmDelete">🗑️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="emoji">📝</view>
+    <view class="text">
+      还没有记录哦～\n快来写下你们的第一篇随笔吧！
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="fab" bindtap="goToEdit">✏️</view>
+
+  <!-- 删除确认弹窗 -->
+  <view class="modal-overlay" wx:if="{{showDeleteConfirm}}" bindtap="cancelDelete">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-icon">😢</view>
+      <text class="modal-title">确认删除？</text>
+      <text class="modal-desc">删除后无法恢复，真的要删除这条回忆吗？</text>
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="cancelDelete">取消</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="doDelete">忍痛删除</view>
+      </view>
+    </view>
+  </view>
+</view>

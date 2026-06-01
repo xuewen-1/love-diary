@@ -1,0 +1,82 @@
+<!-- 💕 心情打卡 -->
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">😊 心情打卡</text>
+    <text class="page-subtitle">记录每一天的心情颜色</text>
+  </view>
+
+  <!-- 今日打卡区域 -->
+  <view class="today-mood-section">
+    <text class="today-label">今天的心情</text>
+
+    <!-- 已打卡 -->
+    <view class="today-mood" wx:if="{{todayMood}}" bindlongpress="deleteTodayMood">
+      <text class="mood-big-emoji">{{todayMood.emoji}}</text>
+      <text class="mood-big-label">{{todayMood.author}} 今天心情 {{todayMood.emoji}}</text>
+      <text class="mood-big-note" wx:if="{{todayMood.note}}">「{{todayMood.note}}」</text>
+      <text class="mood-tip">长按可删除</text>
+    </view>
+
+    <!-- 未打卡 - 选心情 -->
+    <view class="mood-selector" wx:else>
+      <view
+        class="mood-option-card"
+        wx:for="{{moodList}}"
+        wx:key="label"
+        data-emoji="{{item.emoji}}"
+        data-label="{{item.label}}"
+        bindtap="selectMood"
+      >
+        <text class="mood-emoji-big">{{item.emoji}}</text>
+        <text class="mood-label-text">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注输入弹窗 -->
+  <view class="modal-overlay" wx:if="{{showNoteInput}}" bindtap="closeNoteInput">
+    <view class="modal-content" catchtap="stopPropagation">
+      <text class="modal-icon" style="font-size:80rpx">{{selectedMood}}</text>
+      <text class="modal-title">记录一下此刻的想法～</text>
+      <textarea
+        class="textarea-field"
+        placeholder="今天发生了什么？"
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+        style="min-height:120rpx"
+      />
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="closeNoteInput">跳过</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="submitMood">💾 打卡</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section-title">
+    <text class="section-title-text">📅 最近心情</text>
+  </view>
+
+  <view class="mood-history" wx:if="{{moodHistory.length > 0}}">
+    <view
+      class="mood-history-item"
+      wx:for="{{moodHistory}}"
+      wx:key="id"
+    >
+      <text class="history-emoji">{{item.emoji || '😶'}}</text>
+      <view class="history-info">
+        <text class="history-date">{{item.createTimeStr || item.createDateStr || ''}}</text>
+        <text class="history-note" wx:if="{{item.note}}">{{item.note}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="text">还没有心情记录～</view>
+  </view>
+
+  <view class="bottom-spacer"></view>
+</view>

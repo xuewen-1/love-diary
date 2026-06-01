@@ -1,0 +1,83 @@
+<!-- 💕 互动留言板 -->
+<wxs module="fmt" src="../../utils/format.wxs" />
+
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">💬 互动留言板</text>
+    <text class="page-subtitle">说给TA的悄悄话 💕</text>
+  </view>
+
+  <!-- 留言列表 -->
+  <view class="msg-list" wx:if="{{messages.length > 0}}">
+    <view class="msg-item fade-in" wx:for="{{messages}}" wx:key="_id">
+      <view class="msg-header">
+        <view class="msg-avatar">{{item.authorName === 'TA' ? '😊' : '🥰'}}</view>
+        <view class="msg-author-info">
+          <text class="msg-author">{{item.authorName || '未知'}}</text>
+          <text class="msg-time">{{item.createTimeStr || item.createDateStr || ''}}</text>
+        </view>
+        <text class="msg-delete" data-id="{{item._id}}" bindtap="deleteMessage">🗑️</text>
+      </view>
+      <text class="msg-content">{{item.content}}</text>
+
+      <!-- 回复列表 -->
+      <view class="reply-list" wx:if="{{item.replies && item.replies.length > 0}}">
+        <view class="reply-item" wx:for="{{item.replies}}" wx:key="*this">
+          <text class="reply-author">{{item.authorName || '未知'}}：</text>
+          <text class="reply-content">{{item.content}}</text>
+        </view>
+      </view>
+
+      <!-- 回复按钮 -->
+      <view class="msg-actions">
+        <view class="reply-btn" data-id="{{item._id}}" bindtap="openReply">💬 回复</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="emoji">💬</view>
+    <view class="text">
+      还没有留言哦～\n快给TA留个言吧！
+    </view>
+  </view>
+
+  <!-- 底部输入区 -->
+  <view class="input-bar">
+    <view class="input-bar-inner">
+      <view class="author-switch" bindtap="switchAuthor">
+        <text>{{author}}</text>
+      </view>
+      <input
+        class="input-bar-input"
+        placeholder="给TA留言..."
+        value="{{inputContent}}"
+        data-field="inputContent"
+        bindinput="onFieldInput"
+        bindblur="onFieldBlur"
+        maxlength="500"
+        confirm-type="send"
+      />
+      <view class="send-btn" bindtap="submitMessage">发送</view>
+    </view>
+  </view>
+
+  <!-- 回复弹窗 -->
+  <view class="modal-overlay" wx:if="{{replyTarget}}" bindtap="closeReply">
+    <view class="modal-content" catchtap="stopPropagation">
+      <text class="modal-title">💬 回复</text>
+      <textarea
+        class="textarea-field"
+        placeholder="写下你的回复..."
+        value="{{replyContent}}"
+        bindinput="onReplyInput"
+        maxlength="500"
+      />
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="closeReply">取消</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="submitReply">发送 💕</view>
+      </view>
+    </view>
+  </view>
+</view>

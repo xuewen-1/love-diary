@@ -1,0 +1,178 @@
+/** 💕 日常随笔 - 列表样式 */
+
+/* 页面头部 */
+.page-header {
+  padding: 30rpx 30rpx 10rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-light);
+  margin-top: 8rpx;
+}
+
+/* 日记列表 */
+.diary-list {
+  padding: 0 30rpx 160rpx;
+}
+
+.diary-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.diary-item:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.diary-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.diary-item-title {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 16rpx;
+}
+
+.diary-item-date {
+  font-size: var(--font-xs);
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.diary-item-preview {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.diary-item-footer {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+  gap: 12rpx;
+}
+
+.diary-item-author {
+  font-size: var(--font-xs);
+  color: var(--text-light);
+}
+
+.diary-item-delete {
+  margin-left: auto;
+  font-size: 32rpx;
+  padding: 8rpx;
+}
+
+.diary-item-delete:active {
+  transform: scale(1.2);
+}
+
+/* 弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx 36rpx;
+  width: 580rpx;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(60rpx); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.modal-title {
+  display: block;
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.modal-desc {
+  display: block;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 36rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 50rpx;
+  font-size: var(--font-md);
+  font-weight: 500;
+  text-align: center;
+}
+
+.modal-btn-cancel {
+  background: var(--primary-bg);
+  color: var(--text-secondary);
+}
+
+.modal-btn-cancel:active {
+  opacity: 0.7;
+}
+
+.modal-btn-confirm {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+
+.modal-btn-confirm:active {
+  opacity: 0.9;
+}

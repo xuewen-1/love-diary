@@ -1,0 +1,58 @@
+/**
+ * 💕 WXS 格式化工具
+ * 用于 WXML 模板中的文本格式化
+ * 注意：WXS 是独立的语法，不支持 ES6
+ */
+
+// 截断文本
+function truncate(text, maxLen) {
+  if (!text) return '';
+  maxLen = maxLen || 50;
+  return text.length > maxLen ? text.substring(0, maxLen) + '...' : text;
+}
+
+// 格式化日期 YYYY-MM-DD -> X年X月X日
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  var parts = dateStr.split('-');
+  if (parts.length !== 3) return dateStr;
+  return parts[0] + '年' + parseInt(parts[1]) + '月' + parseInt(parts[2]) + '日';
+}
+
+// 格式化时间戳
+function formatDateTime(timestamp) {
+  if (!timestamp) return '';
+  var d = getDate(timestamp);
+  var Y = d.getFullYear();
+  var M = (d.getMonth() + 1);
+  var D = d.getDate();
+  var h = d.getHours();
+  var m = d.getMinutes();
+  return Y + '年' + pad(M) + '月' + pad(D) + '日 ' + pad(h) + ':' + pad(m);
+}
+
+function pad(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+// 获取星期
+function getWeekday(dateStr) {
+  if (!dateStr) return '';
+  var weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+  var d = getDate(dateStr);
+  return '周' + weekdays[d.getDay()];
+}
+
+// 判断是否为图片URL（base64格式）
+function isImageUrl(str) {
+  if (!str) return false;
+  return str.indexOf('data:image') === 0 || str.indexOf('http') === 0 || str.indexOf('wxfile') === 0;
+}
+
+module.exports = {
+  truncate: truncate,
+  formatDate: formatDate,
+  formatDateTime: formatDateTime,
+  getWeekday: getWeekday,
+  isImageUrl: isImageUrl
+};
